@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Rewards Action</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --ink: #f5f4f2;
+    --muted: #8a8784;
+    --accent: #ff2d2d;
+    --line: rgba(255,255,255,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    line-height: 1.4;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 0 60px;
+    position: relative;
+  }
+
+  .kicker {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.9rem, 11vw, 6.2rem);
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+  }
+
+  .hero h1 .pop {
+    color: var(--accent);
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero h1 .strike {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 5px;
+  }
+
+  .hero p.sub {
+    margin-top: 32px;
+    max-width: 480px;
+    font-size: clamp(1rem, 2.2vw, 1.18rem);
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 32px;
+    left: 24px;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .scroll-cue .bar {
+    width: 36px; height: 1px; background: var(--accent);
+    animation: grow 2s ease-in-out infinite;
+    transform-origin: left;
+  }
+  @keyframes grow { 0%,100%{transform:scaleX(0.3)} 50%{transform:scaleX(1)} }
+
+  /* ---------- PRINCIPLES ---------- */
+  .principles { padding: 40px 0 20px; }
+
+  .card {
+    border-top: 1px solid var(--line);
+    padding: 48px 0;
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .card.in { opacity: 1; transform: none; }
+
+  .card .num {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    padding-top: 0.5rem;
+  }
+
+  .card h2 {
+    font-size: clamp(1.6rem, 5vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    margin-bottom: 18px;
+  }
+
+  .card p {
+    color: var(--muted);
+    font-size: clamp(1rem, 2.3vw, 1.12rem);
+    max-width: 52ch;
+    margin-bottom: 14px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+
+  .card .punch {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  @media (max-width: 560px) {
+    .card { grid-template-columns: 1fr; gap: 0; }
+    .card .num { padding-top: 0; margin-bottom: 14px; }
+  }
+
+  /* ---------- CLOSER ---------- */
+  .closer {
+    min-height: 92svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 0;
+    border-top: 1px solid var(--line);
+    margin-top: 20px;
+  }
+
+  .closer .big {
+    font-size: clamp(2.4rem, 9vw, 5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.035em;
+  }
+  .closer .big .accent { color: var(--accent); }
+
+  .closer .foot {
+    margin-top: 48px;
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero wrap">
+    <div class="kicker">A field note on getting things done</div>
+    <h1>Life rewards <span class="pop">action</span>,<br>not <span class="strike">intelligence</span>.</h1>
+    <p class="sub">You don't need the perfect plan. You need the first step, and the will to repeat it.</p>
+    <div class="scroll-cue"><span class="bar"></span> Keep going</div>
+  </header>
+
+  <main class="principles wrap">
+
+    <section class="card">
+      <div class="num">01</div>
+      <div>
+        <h2>Do one thing. Then another.</h2>
+        <p>You can't do everything. But you can do one thing, and then another, and another.</p>
+        <p class="punch">You don't need the perfect plan. You need the first step and to repeat it.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="num">02</div>
+      <div>
+        <h2>Distrust your own intelligence.</h2>
+        <p>The smarter you are, the better the excuses: "this is too small," "it's not worth it," "it won't change anything." Your head is a machine for justifying inaction.</p>
+        <p class="punch">Intelligence used poorly is the best brake there is. The secret isn't a brilliant stroke. It's showing up when you don't feel like it, for a long time.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="num">03</div>
+      <div>
+        <h2>Act even if you do it poorly.</h2>
+        <p>Even clumsy action teaches you something. The one who acts poorly and corrects advances. The one who waits to do it perfectly never moves.</p>
+        <p class="punch">Prefer feedback from the real world to perfect theory inside your head. Opportunities are out there, on the move.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="num">04</div>
+      <div>
+        <h2>Use discipline as an engine, not a punishment.</h2>
+        <p>Discipline serves one purpose: to generate constant, systematic action. It isn't suffering for the sake of suffering. It's the system that makes sure you show up and act on the days you don't feel like it.</p>
+        <p class="punch">Motivation comes and goes. Discipline stays.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="num">05</div>
+      <div>
+        <h2>Put action above intention.</h2>
+        <p>Thinking about doing it, and trying to do it, isn't doing it. Reorder your priorities so that acting weighs more than dwelling on it.</p>
+        <p class="punch">The difference between the one who dreams and the one who achieves isn't talent. It's that one moves.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="closer wrap">
+    <div class="big">Life doesn't reward<br>the smartest.<br><span class="accent">It rewards the one<br>who acts.</span></div>
+    <div class="foot">Now go do one thing.</div>
+  </footer>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.2 });
+    cards.forEach(c => io.observe(c));
+  </script>
+
+</body>
+</html>
